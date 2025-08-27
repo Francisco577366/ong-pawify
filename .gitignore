@@ -1,0 +1,91 @@
+# Archivos de configuración con claves de API
+.env
+*.env
+api_keys.env
+config.env
+
+# Archivos de datos y resultados
+*.json
+*.csv
+*.xlsx
+*.jsonl
+protectoras_*.json
+protectoras_*.csv
+protectoras_*.xlsx
+protectoras_*.jsonl
+
+# Archivos de debug y temporales
+debug_*.html
+*.tmp
+*.temp
+*.log
+
+# Directorios de logs y datos
+logs/
+data/
+output/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de Docker
+.dockerignore
+
+# Archivos de despliegue
+deploy.zip
+*.zip
+
+# Archivos de PowerShell
+*.ps1
+
+# Archivos de shell
+*.sh
+
+# Archivos de Make
+Makefile
+
+# Archivos de documentación antigua
+QUICK_START.md
+INSTRUCCIONES_*.md
+
+# Archivos de seeds y configuración antigua
+seeds.txt
+lambda_function.py

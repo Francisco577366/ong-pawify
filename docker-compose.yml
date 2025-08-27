@@ -1,0 +1,104 @@
+version: '3.8'
+
+services:
+  # Service for running the real protectoras crawler
+  crawler-reales:
+    build: .
+    container_name: espana_protectoras_reales
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    entrypoint: ["python"]
+    command: ["crawler_protectoras_reales_espana.py"]
+    profiles:
+      - reales
+
+  # Service for running DuckDuckGo crawler
+  crawler-duckduckgo:
+    build: .
+    container_name: espana_protectoras_duckduckgo
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    entrypoint: ["python"]
+    command: ["crawler_duckduckgo_espana.py"]
+    profiles:
+      - duckduckgo
+
+  # Service for running detailed protectoras crawler
+  crawler-detalles:
+    build: .
+    container_name: espana_protectoras_detalles
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    entrypoint: ["python"]
+    command: ["crawler_detalles_protectoras.py"]
+    profiles:
+      - detalles
+
+  # Service for running Google Cloud crawler
+  crawler-google-cloud:
+    build: .
+    container_name: espana_protectoras_google_cloud
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+      - GOOGLE_PLACES_API_KEY=${GOOGLE_PLACES_API_KEY}
+      - GOOGLE_CUSTOM_SEARCH_API_KEY=${GOOGLE_CUSTOM_SEARCH_API_KEY}
+      - GOOGLE_CUSTOM_SEARCH_ENGINE_ID=${GOOGLE_CUSTOM_SEARCH_ENGINE_ID}
+    entrypoint: ["python"]
+    command: ["crawler_google_cloud_espana.py"]
+    profiles:
+      - google-cloud
+
+  # Service for running Azure crawler
+  crawler-azure:
+    build: .
+    container_name: espana_protectoras_azure
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+      - AZURE_BING_SEARCH_KEY=${AZURE_BING_SEARCH_KEY}
+      - AZURE_MAPS_KEY=${AZURE_MAPS_KEY}
+      - AZURE_COGNITIVE_SERVICES_ENDPOINT=${AZURE_COGNITIVE_SERVICES_ENDPOINT}
+    entrypoint: ["python"]
+    command: ["crawler_azure_espana.py"]
+    profiles:
+      - azure
+
+  # Service for converting JSON to Excel
+  convert-excel:
+    build: .
+    container_name: espana_protectoras_excel
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    entrypoint: ["python"]
+    command: ["convert_to_excel.py"]
+    profiles:
+      - excel
